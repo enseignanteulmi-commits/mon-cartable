@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon cartable — Portail éducatif (FLE)</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --ink: #16221c;
+      --muted: #52635a;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --border: #dce5e0;
+      --tag-bg: #e6f4f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2rem 1.25rem;
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.75rem; }
+    .subtitle { margin: 0.35rem 0 0; opacity: 0.92; font-size: 0.98rem; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .search, select, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .search { flex: 1 1 240px; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    button.secondary {
+      background: var(--surface);
+      color: var(--primary-dark);
+    }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;
+    }
+    .chip {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .card h2 { margin: 0.45rem 0 0.35rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .author-box {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .author-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+    input[type="text"] {
+      width: 100%;
+      font: inherit;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .share-box {
+      margin-top: 1rem;
+      background: #f8faf9;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+    footer {
+      margin: 2rem 0 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    @media print {
+      .controls, .filters, button { display: none; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div>
+          <h1 id="portal-title">Mon cartable — Portail éducatif</h1>
+          <p class="subtitle" id="portal-sub">
+            Ressources FLE (Cycle moyen — Algérie) • Conception : <strong id="author-display">M. Meguelati Farouk</strong>
+          </p>
+        </div>
+        <span class="badge" id="license-badge">CC BY-NC • Usage pédagogique</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input id="search-input" class="search" type="text" placeholder="Rechercher une séquence, un TD, un thème (ex. impératif, BEM, compost)..." />
+      <button type="button" class="secondary" onclick="copyShareText()">Copier texte FB / YouTube</button>
+      <button type="button" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+
+    <div class="filters" id="filters">
+      <button type="button" class="chip active" data-cat="all">Tout</button>
+      <button type="button" class="chip" data-cat="1AM">1re AM</button>
+      <button type="button" class="chip" data-cat="4AM">4e AM / BEM</button>
+      <button type="button" class="chip" data-cat="TD">Séances TD</button>
+      <button type="button" class="chip" data-cat="Recherche">Recherche &amp; APC</button>
+    </div>
+
+    <section class="grid" id="cards-grid"></section>
+
+    <section class="author-box">
+      <strong>Personnalisation &amp; mentions de paternité (sauvegarde locale)</strong>
+      <div class="author-grid">
+        <div>
+          <label for="author-input">Auteur / Enseignant</label>
+          <input id="author-input" type="text" value="M. Meguelati Farouk" />
+        </div>
+        <div>
+          <label for="school-input">Établissement / Circonscription</label>
+          <input id="school-input" type="text" value="El Eulma / Sétif — Algérie" />
+        </div>
+        <div>
+          <label for="year-input">Année / Version</label>
+          <input id="year-input" type="text" value="v1.0 — 2026" />
+        </div>
+      </div>
+      <div class="share-box" id="share-preview"></div>
+    </section>
+
+    <footer>
+      <span id="footer-meta">Mon cartable • M. Meguelati Farouk • v1.0 — 2026</span> — Reproduction commerciale interdite.
+    </footer>
+  </main>
+
+  <script>
+    const RESSOURCES = [
+      {
+        cat: "1AM",
+        badge: "1re AM • Projet 3",
+        title: "Éco-citoyenneté & énergies renouvelables",
+        desc: "Compréhension orale, vocabulaire (consigne/interdiction), impératif, adverbes en -ment, homophones (a/à, est/et, ces/ses) et production écrite.",
+        detail: "Séquences 1 & 2 • Auto-apprentissage"
+      },
+      {
+        cat: "1AM",
+        badge: "1re AM • Projet 1",
+        title: "Texte explicatif — Activité physique & sommeil",
+        desc: "Texte support, compréhension de l'écrit, relative par qui, présent du 3e groupe, ponctuation et TD ludique.",
+        detail: "Séquence 3 • Fiches élèves"
+      },
+      {
+        cat: "1AM",
+        badge: "1re AM • Recueil",
+        title: "Fiches pédagogiques 1AM (Tâches 1 à 3)",
+        desc: "Hygiène, alimentation, sport, science/pollutions et éco-gestes avec activités de remédiation à vérifier.",
+        detail: "Séquences 1 à 7"
+      },
+      {
+        cat: "4AM",
+        badge: "4e AM • Projet 1",
+        title: "Argumentation dialoguée — Sites historiques",
+        desc: "Jugement, exemples, lexique mélioratif/dépréciatif, cause/conséquence et futur simple/antérieur.",
+        detail: "Séquence 3 • Expression écrite"
+      },
+      {
+        cat: "4AM",
+        badge: "BEM 2020",
+        title: "Cahier de révision (22 pages)",
+        desc: "3 études de texte (Monument aux morts, harcèlement, racisme), synthèses de langue et 9 activités d'entraînement.",
+        detail: "Préparation examen"
+      },
+      {
+        cat: "TD",
+        badge: "TD • 100 pts",
+        title: "5 séances de TD Collège (corrigées)",
+        desc: "Synonymes, chirurgie de la phrase, nominalisation/voix passive, discours rapporté, subjonctif et hypothèses.",
+        detail: "5 × 20 points"
+      },
+      {
+        cat: "Recherche",
+        badge: "Pédagogie",
+        title: "Projet pédagogique, APC & plans annuels",
+        desc: "Réflexion sur la pédagogie du projet, dispositifs hybrides, progressions trimestrielles et matrices opérationnelles.",
+        detail: "Cadre théorique & terrain"
+      }
+    ];
+
+    const grid = document.getElementById("cards-grid");
+    const searchInput = document.getElementById("search-input");
+    const filters = document.getElementById("filters");
+    let activeCat = "all";
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const items = RESSOURCES.filter(r => {
+        const matchCat = activeCat === "all" || r.cat === activeCat;
+        const matchQ = !q || (r.title + " " + r.desc + " " + r.badge).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = items.length ? items.map(r => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${r.badge}</span>
+              <small style="color:var(--muted)">${r.detail}</small>
+            </div>
+            <h2>${r.title}</h2>
+            <p>${r.desc}</p>
+          </div>
+          <button type="button" class="secondary" onclick="alert('${r.title.replace(/'/g, "\\'")} — ${r.detail.replace(/'/g, "\\'")}')">
+            Aperçu de la fiche
+          </button>
+        </article>
+      `).join("") : '<p style="color:var(--muted)">Aucune ressource ne correspond à votre recherche.</p>';
+    }
+
+    const authorInput = document.getElementById("author-input");
+    const schoolInput = document.getElementById("school-input");
+    const yearInput = document.getElementById("year-input");
+
+    function updateMeta() {
+      const author = authorInput.value.trim() || "M. Meguelati Farouk";
+      const school = schoolInput.value.trim() || "El Eulma / Sétif — Algérie";
+      const year = yearInput.value.trim() || "v1.0 — 2026";
+      localStorage.setItem("monCartableMeta", JSON.stringify({ author, school, year }));
+
+      document.getElementById("author-display").textContent = author;
+      document.getElementById("footer-meta").textContent =
+        "Mon cartable • " + author + " • " + school + " • " + year;
+
+      document.getElementById("share-preview").textContent =
+        "Publication FB / YouTube prête à copier :\n" +
+        "Découvrez « Mon cartable », portail FLE interactif conçu par " + author + " (" + school + ", " + year + ").\n" +
+        "Usage pédagogique non commercial (CC BY-NC) — Merci de citer l'auteur.";
+    }
+
+    function copyShareText() {
+      const txt = document.getElementById("share-preview").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert("Texte de partage copié !"));
+      } else {
+        alert(txt);
+      }
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      filters.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderCards();
+    });
+
+    searchInput.addEventListener("input", renderCards);
+    [authorInput, schoolInput, yearInput].forEach(el => el.addEventListener("input", updateMeta));
+
+    const saved = JSON.parse(localStorage.getItem("monCartableMeta") || "null");
+    if (saved) {
+      authorInput.value = saved.author || authorInput.value;
+      schoolInput.value = saved.school || schoolInput.value;
+      yearInput.value = saved.year || yearInput.value;
+    }
+    updateMeta();
+    renderCards();
+  </script>
+</body>
+</html>
