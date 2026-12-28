@@ -340,6 +340,29 @@
     }
     updateMeta();
     renderCards();
+    function openPreview(item) {
+  document.getElementById("modal-title").textContent = item.title;
+  document.getElementById("modal-meta").textContent = `${item.level} • ${item.sequence}`;
+  document.getElementById("modal-desc").textContent = item.summary;
+
+  const link = document.getElementById("modal-link");
+  if (item.url) {
+    link.href = item.url;
+    link.style.display = "inline-block";
+  } else {
+    link.style.display = "none";
+  }
+  document.getElementById("fiche-modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("fiche-modal").style.display = "none";
+}
+
+document.getElementById("fiche-modal").addEventListener("click", (e) => {
+  if (e.target.id === "fiche-modal") closeModal();
+});
+
   </script>
 <div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
   <div style="background:#fff;color:#16221c;max-width:520px;width:100%;border-radius:14px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);">
