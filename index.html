@@ -341,5 +341,18 @@
     updateMeta();
     renderCards();
   </script>
+<!-- À placer juste avant </body> -->
+<div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
+  <div style="background:#fff;color:#16221c;max-width:520px;width:100%;border-radius:14px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);">
+    <h3 id="modal-title" style="margin:0 0 8px;"></h3>
+    <p id="modal-meta" style="margin:0 0 12px;color:#52635a;font-size:.9rem;"></p>
+    <p id="modal-desc" style="margin:0 0 18px;line-height:1.5;"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+      <a id="modal-link" href="#" target="_blank" rel="noopener" style="display:none;background:#0f766e;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;">Ouvrir la fiche</a>
+      <button type="button" onclick="closeModal()" style="background:#e6f4f1;color:#115e59;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Fermer</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
