@@ -362,6 +362,40 @@ function closeModal() {
 document.getElementById("fiche-modal").addEventListener("click", (e) => {
   if (e.target.id === "fiche-modal") closeModal();
 });
+const RESOURCES = [
+  {
+    id: '1am-p1-s3',
+    level: '1re AM',
+    sequence: 'Projet 1 • Séquence 3',
+    title: 'Fiches pédagogiques 1AM — Projet 1, Séquence 3',
+    summary: 'Texte explicatif (activité physique), compréhension, expression écrite et faits de langue.',
+    url: 'https://drive.google.com/file/d/1vVYpmtjOpemwpEfb6YJaxjFBA6PakwkO/view?usp=drivesdk'
+  },
+  {
+    id: '1am-td',
+    level: '1re AM',
+    sequence: 'Livret de TD (100 pts)',
+    title: 'Fiches Élèves TD — 1re AM (Éco-citoyenneté & Hygiène)',
+    summary: '5 séances de TD notées sur 20 pts (hygiène de vie, énergies propres, éco-citoyenneté).',
+    url: 'https://drive.google.com/file/d/1FtVv9O_UxHkB-AVpx_NFd5ZDPisodx5U/view?usp=drivesdk'
+  },
+  {
+    id: '4am-p1-s3',
+    level: '4e AM / BEM',
+    sequence: 'Projet 1 • Séquence 3',
+    title: 'Fiches pédagogiques 4AM — Projet 1, Séquence 3',
+    summary: 'Argumentation dialoguée, jugement, exemples, clôture et faits de langue.',
+    url: 'https://drive.google.com/file/d/1_vqHONRL5XBkb8lHJ7r3L33XkhyyHsSr/view?usp=drivesdk'
+  },
+  {
+    id: '4am-td',
+    level: '4e AM / BEM',
+    sequence: 'Livret de TD (100 pts)',
+    title: 'Fiches Élèves TD — 4e AM (Patrimoine & Environnement)',
+    summary: '5 séances de TD notées sur 20 pts.',
+    url: 'https://drive.google.com/file/d/1dciJNPRnrvtb_P8vdDczqw8bVTfSEBiP/view?usp=drivesdk'
+  }
+];
 
   </script>
 <div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
