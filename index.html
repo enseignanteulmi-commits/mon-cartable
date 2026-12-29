@@ -213,52 +213,83 @@
     const RESSOURCES = [
       {
         cat: "1AM",
-        badge: "1re AM • Projet 3",
-        title: "Éco-citoyenneté & énergies renouvelables",
-        desc: "Compréhension orale, vocabulaire (consigne/interdiction), impératif, adverbes en -ment, homophones (a/à, est/et, ces/ses) et production écrite.",
-        detail: "Séquences 1 & 2 • Auto-apprentissage"
-      },
-      {
-        cat: "1AM",
+        level: "1re AM",
+        sequence: "Projet 1 • Séquence 3",
         badge: "1re AM • Projet 1",
-        title: "Texte explicatif — Activité physique & sommeil",
-        desc: "Texte support, compréhension de l'écrit, relative par qui, présent du 3e groupe, ponctuation et TD ludique.",
-        detail: "Séquence 3 • Fiches élèves"
-      },
-      {
-        cat: "1AM",
-        badge: "1re AM • Recueil",
-        title: "Fiches pédagogiques 1AM (Tâches 1 à 3)",
-        desc: "Hygiène, alimentation, sport, science/pollutions et éco-gestes avec activités de remédiation à vérifier.",
-        detail: "Séquences 1 à 7"
-      },
-      {
-        cat: "4AM",
-        badge: "4e AM • Projet 1",
-        title: "Argumentation dialoguée — Sites historiques",
-        desc: "Jugement, exemples, lexique mélioratif/dépréciatif, cause/conséquence et futur simple/antérieur.",
-        detail: "Séquence 3 • Expression écrite"
-      },
-      {
-        cat: "4AM",
-        badge: "BEM 2020",
-        title: "Cahier de révision (22 pages)",
-        desc: "3 études de texte (Monument aux morts, harcèlement, racisme), synthèses de langue et 9 activités d'entraînement.",
-        detail: "Préparation examen"
+        title: "Fiches pédagogiques 1AM — Projet 1, Séquence 3",
+        summary: "Texte explicatif (activité physique), compréhension, expression écrite et faits de langue.",
+        detail: "Séquence 3 • Fiches élèves",
+        url: "https://drive.google.com/file/d/1vVYpmtjOpemwpEfb6YJaxjFBA6PakwkO/view?usp=drivesdk"
       },
       {
         cat: "TD",
-        badge: "TD • 100 pts",
-        title: "5 séances de TD Collège (corrigées)",
-        desc: "Synonymes, chirurgie de la phrase, nominalisation/voix passive, discours rapporté, subjonctif et hypothèses.",
-        detail: "5 × 20 points"
+        level: "1re AM",
+        sequence: "Livret de TD (100 pts)",
+        badge: "TD • 1re AM",
+        title: "Fiches Élèves TD — 1re AM (Éco-citoyenneté & Hygiène)",
+        summary: "5 séances de TD notées sur 20 pts (hygiène de vie, énergies propres, éco-citoyenneté).",
+        detail: "5 × 20 points",
+        url: "https://drive.google.com/file/d/1FtVv9O_UxHkB-AVpx_NFd5ZDPisodx5U/view?usp=drivesdk"
+      },
+      {
+        cat: "4AM",
+        level: "4e AM / BEM",
+        sequence: "Projet 1 • Séquence 3",
+        badge: "4e AM • Projet 1",
+        title: "Fiches pédagogiques 4AM — Projet 1, Séquence 3",
+        summary: "Argumentation dialoguée, jugement, exemples, clôture et faits de langue.",
+        detail: "Séquence 3 • Fiches élèves",
+        url: "https://drive.google.com/file/d/1_vqHONRL5XBkb8lHJ7r3L33XkhyyHsSr/view?usp=drivesdk"
+      },
+      {
+        cat: "TD",
+        level: "4e AM / BEM",
+        sequence: "Livret de TD (100 pts)",
+        badge: "TD • 4e AM",
+        title: "Fiches Élèves TD — 4e AM (Patrimoine & Environnement)",
+        summary: "5 séances de TD notées sur 20 pts.",
+        detail: "5 × 20 points",
+        url: "https://drive.google.com/file/d/1dciJNPRnrvtb_P8vdDczqw8bVTfSEBiP/view?usp=drivesdk"
+      },
+      {
+        cat: "1AM",
+        level: "1re AM",
+        sequence: "Projet 3 • Séquences 1 & 2",
+        badge: "1re AM • Projet 3",
+        title: "Éco-citoyenneté & énergies renouvelables",
+        summary: "Compréhension orale, vocabulaire (consigne/interdiction), impératif, adverbes en -ment, homophones (a/à, est/et, ces/ses) et production écrite.",
+        detail: "Séquences 1 & 2 • Auto-apprentissage",
+        url: ""
+      },
+      {
+        cat: "1AM",
+        level: "1re AM",
+        sequence: "Séquences 1 à 7",
+        badge: "1re AM • Recueil",
+        title: "Fiches pédagogiques 1AM (Tâches 1 à 3)",
+        summary: "Hygiène, alimentation, sport, science/pollutions et éco-gestes avec activités de remédiation à vérifier.",
+        detail: "Séquences 1 à 7",
+        url: ""
+      },
+      {
+        cat: "4AM",
+        level: "4e AM / BEM",
+        sequence: "BEM 2020",
+        badge: "BEM 2020",
+        title: "Cahier de révision (22 pages)",
+        summary: "3 études de texte (Monument aux morts, harcèlement, racisme), synthèses de langue et 9 activités d'entraînement.",
+        detail: "Préparation examen",
+        url: ""
       },
       {
         cat: "Recherche",
+        level: "Enseignant",
+        sequence: "APC & Plans annuels",
         badge: "Pédagogie",
         title: "Projet pédagogique, APC & plans annuels",
-        desc: "Réflexion sur la pédagogie du projet, dispositifs hybrides, progressions trimestrielles et matrices opérationnelles.",
-        detail: "Cadre théorique & terrain"
+        summary: "Réflexion sur la pédagogie du projet, dispositifs hybrides, progressions trimestrielles et matrices opérationnelles.",
+        detail: "Cadre théorique & terrain",
+        url: ""
       }
     ];
 
@@ -271,11 +302,11 @@
       const q = searchInput.value.trim().toLowerCase();
       const items = RESSOURCES.filter(r => {
         const matchCat = activeCat === "all" || r.cat === activeCat;
-        const matchQ = !q || (r.title + " " + r.desc + " " + r.badge).toLowerCase().includes(q);
+        const matchQ = !q || (r.title + " " + r.summary + " " + r.badge).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      grid.innerHTML = items.length ? items.map(r => `
+      grid.innerHTML = items.length ? items.map((r, idx) => `
         <article class="card">
           <div>
             <div class="card-top">
@@ -283,13 +314,23 @@
               <small style="color:var(--muted)">${r.detail}</small>
             </div>
             <h2>${r.title}</h2>
-            <p>${r.desc}</p>
+            <p>${r.summary}</p>
           </div>
-          <button type="button" class="secondary" onclick="alert('${r.title.replace(/'/g, "\\'")} — ${r.detail.replace(/'/g, "\\'")}')">
+          <button type="button" class="secondary" onclick="openPreviewByIndex(${idx})">
             Aperçu de la fiche
           </button>
         </article>
       `).join("") : '<p style="color:var(--muted)">Aucune ressource ne correspond à votre recherche.</p>';
+    }
+
+    function openPreviewByIndex(index) {
+      const q = searchInput.value.trim().toLowerCase();
+      const items = RESSOURCES.filter(r => {
+        const matchCat = activeCat === "all" || r.cat === activeCat;
+        const matchQ = !q || (r.title + " " + r.summary + " " + r.badge).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (items[index]) openPreview(items[index]);
     }
 
     const authorInput = document.getElementById("author-input");
@@ -340,74 +381,41 @@
     }
     updateMeta();
     renderCards();
+
     function openPreview(item) {
-  document.getElementById("modal-title").textContent = item.title;
-  document.getElementById("modal-meta").textContent = `${item.level} • ${item.sequence}`;
-  document.getElementById("modal-desc").textContent = item.summary;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-meta").textContent = `${item.level} • ${item.sequence}`;
+      document.getElementById("modal-desc").textContent = item.summary;
 
-  const link = document.getElementById("modal-link");
-  if (item.url) {
-    link.href = item.url;
-    link.style.display = "inline-block";
-  } else {
-    link.style.display = "none";
-  }
-  document.getElementById("fiche-modal").style.display = "flex";
-}
+      const link = document.getElementById("modal-link");
+      if (item.url) {
+        link.href = item.url;
+        link.style.display = "inline-block";
+      } else {
+        link.style.display = "none";
+      }
+      document.getElementById("fiche-modal").style.display = "flex";
+    }
 
-function closeModal() {
-  document.getElementById("fiche-modal").style.display = "none";
-}
+    function closeModal() {
+      document.getElementById("fiche-modal").style.display = "none";
+    }
 
-document.getElementById("fiche-modal").addEventListener("click", (e) => {
-  if (e.target.id === "fiche-modal") closeModal();
-});
-const RESOURCES = [
-  {
-    id: '1am-p1-s3',
-    level: '1re AM',
-    sequence: 'Projet 1 • Séquence 3',
-    title: 'Fiches pédagogiques 1AM — Projet 1, Séquence 3',
-    summary: 'Texte explicatif (activité physique), compréhension, expression écrite et faits de langue.',
-    url: 'https://drive.google.com/file/d/1vVYpmtjOpemwpEfb6YJaxjFBA6PakwkO/view?usp=drivesdk'
-  },
-  {
-    id: '1am-td',
-    level: '1re AM',
-    sequence: 'Livret de TD (100 pts)',
-    title: 'Fiches Élèves TD — 1re AM (Éco-citoyenneté & Hygiène)',
-    summary: '5 séances de TD notées sur 20 pts (hygiène de vie, énergies propres, éco-citoyenneté).',
-    url: 'https://drive.google.com/file/d/1FtVv9O_UxHkB-AVpx_NFd5ZDPisodx5U/view?usp=drivesdk'
-  },
-  {
-    id: '4am-p1-s3',
-    level: '4e AM / BEM',
-    sequence: 'Projet 1 • Séquence 3',
-    title: 'Fiches pédagogiques 4AM — Projet 1, Séquence 3',
-    summary: 'Argumentation dialoguée, jugement, exemples, clôture et faits de langue.',
-    url: 'https://drive.google.com/file/d/1_vqHONRL5XBkb8lHJ7r3L33XkhyyHsSr/view?usp=drivesdk'
-  },
-  {
-    id: '4am-td',
-    level: '4e AM / BEM',
-    sequence: 'Livret de TD (100 pts)',
-    title: 'Fiches Élèves TD — 4e AM (Patrimoine & Environnement)',
-    summary: '5 séances de TD notées sur 20 pts.',
-    url: 'https://drive.google.com/file/d/1dciJNPRnrvtb_P8vdDczqw8bVTfSEBiP/view?usp=drivesdk'
-  }
-];
-
+    document.getElementById("fiche-modal").addEventListener("click", (e) => {
+      if (e.target.id === "fiche-modal") closeModal();
+    });
   </script>
-<div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
-  <div style="background:#fff;color:#16221c;max-width:520px;width:100%;border-radius:14px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);">
-    <h3 id="modal-title" style="margin:0 0 8px;"></h3>
-    <p id="modal-meta" style="margin:0 0 12px;color:#52635a;font-size:.9rem;"></p>
-    <p id="modal-desc" style="margin:0 0 18px;line-height:1.5;"></p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
-      <a id="modal-link" href="#" target="_blank" rel="noopener" style="display:none;background:#0f766e;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;">Ouvrir la fiche</a>
-      <button type="button" onclick="closeModal()" style="background:#e6f4f1;color:#115e59;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Fermer</button>
+
+  <div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
+    <div style="background:#fff;color:#16221c;max-width:520px;width:100%;border-radius:14px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);">
+      <h3 id="modal-title" style="margin:0 0 8px;"></h3>
+      <p id="modal-meta" style="margin:0 0 12px;color:#52635a;font-size:.9rem;"></p>
+      <p id="modal-desc" style="margin:0 0 18px;line-height:1.5;"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <a id="modal-link" href="#" target="_blank" rel="noopener" style="display:none;background:#0f766e;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;">Ouvrir la fiche</a>
+        <button type="button" onclick="closeModal()" style="background:#e6f4f1;color:#115e59;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Fermer</button>
+      </div>
     </div>
   </div>
-</div>
 </body>
 </html>
