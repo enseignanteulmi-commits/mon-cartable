@@ -34,6 +34,19 @@
       display: flex; flex-wrap: wrap; justify-content: space-between;
       align-items: center; gap: 1rem;
     }
+    .header-actions {
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .nav-pill {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
     h1 { margin: 0; font-size: 1.75rem; }
     .subtitle { margin: 0.35rem 0 0; opacity: 0.92; font-size: 0.98rem; }
     .badge {
@@ -148,7 +161,7 @@
       font-size: 0.88rem;
     }
     @media print {
-      .controls, .filters, button { display: none; }
+      .controls, .filters, button, .header-actions { display: none; }
       header { background: #fff; color: #000; border-bottom: 2px solid #000; }
     }
   </style>
@@ -163,11 +176,10 @@
             Ressources FLE (Cycle moyen — Algérie) • Conception : <strong id="author-display">M. Meguelati Farouk</strong>
           </p>
         </div>
-                  <a href="salle-des-profs.html" style="color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);padding:0.35rem 0.8rem;border-radius:999px;font-size:0.85rem;">
-            Salle des profs
-                  </a>
-  
-        <span class="badge" id="license-badge">CC BY-NC • Usage pédagogique</span>
+        <div class="header-actions">
+          <a class="nav-pill" href="salle-des-profs.html">Salle des profs</a>
+          <span class="badge" id="license-badge">CC BY-NC • Usage pédagogique</span>
+        </div>
       </div>
     </div>
   </header>
@@ -302,14 +314,17 @@
     const filters = document.getElementById("filters");
     let activeCat = "all";
 
-    function renderCards() {
+    function getFilteredItems() {
       const q = searchInput.value.trim().toLowerCase();
-      const items = RESSOURCES.filter(r => {
+      return RESSOURCES.filter(r => {
         const matchCat = activeCat === "all" || r.cat === activeCat;
         const matchQ = !q || (r.title + " " + r.summary + " " + r.badge).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
+    }
 
+    function renderCards() {
+      const items = getFilteredItems();
       grid.innerHTML = items.length ? items.map((r, idx) => `
         <article class="card">
           <div>
@@ -328,12 +343,7 @@
     }
 
     function openPreviewByIndex(index) {
-      const q = searchInput.value.trim().toLowerCase();
-      const items = RESSOURCES.filter(r => {
-        const matchCat = activeCat === "all" || r.cat === activeCat;
-        const matchQ = !q || (r.title + " " + r.summary + " " + r.badge).toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const items = getFilteredItems();
       if (items[index]) openPreview(items[index]);
     }
 
