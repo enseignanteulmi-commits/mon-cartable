@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin récréation — Mon cartable</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#f4f7f5; color:#16221c; padding:1.5rem; }
+    .box { max-width:760px; margin:0 auto; background:#fff; border:1px solid #dce5e0; border-radius:14px; padding:1.5rem; }
+    .top-links { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .top-links a { color:#0f766e; font-weight:600; text-decoration:none; }
+    .tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin:1rem 0; }
+    button { font:inherit; padding:0.6rem 0.9rem; border-radius:10px; border:1px solid #0f766e; background:#0f766e; color:#fff; font-weight:600; cursor:pointer; }
+    button.tab { background:#f4f7f5; color:#16221c; border-color:#dce5e0; }
+    button.tab.active { background:#e6f4f1; color:#115e59; border-color:#0f766e; }
+    .panel { border:1px solid #dce5e0; border-radius:12px; padding:1rem; background:#f9fbfa; }
+    .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.6rem; margin:0.8rem 0; }
+    .choice { background:#fff; color:#16221c; border-color:#cbd5d0; text-align:left; }
+    .feedback { margin-top:0.75rem; font-weight:600; color:#115e59; min-height:1.4em; }
+    input[type="text"] { font:inherit; padding:0.55rem 0.75rem; border-radius:10px; border:1px solid #cbd5d0; width:min(280px,100%); margin-right:0.5rem; }
+    .muted { color:#52635a; font-size:0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top-links">
+      <a href="index.html">← Retour à la classe</a>
+      <a href="salle-des-profs.html">Salle des profs</a>
+    </div>
+    <h1>Coin récréation</h1>
+    <p class="muted">Pause ludique sans note ni pression : jeux rapides autour du vocabulaire et de la langue.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-game="intrus">Chasse à l’intrus</button>
+      <button type="button" class="tab" data-game="anagramme">Mot mystère</button>
+      <button type="button" class="tab" data-game="vf">Vrai ou faux</button>
+    </div>
+
+    <section id="game-intrus" class="panel">
+      <h2>Chasse à l’intrus</h2>
+      <p id="intrus-prompt"></p>
+      <div id="intrus-choices" class="choices"></div>
+      <p id="intrus-feedback" class="feedback"></p>
+      <button type="button" id="intrus-next">Manche suivante</button>
+    </section>
+
+    <section id="game-anagramme" class="panel" hidden>
+      <h2>Mot mystère</h2>
+      <p id="ana-scrambled" style="font-size:1.25rem;font-weight:700;letter-spacing:0.12em;"></p>
+      <p id="ana-hint" class="muted"></p>
+      <div>
+        <input type="text" id="ana-input" placeholder="Votre réponse..." autocomplete="off" />
+        <button type="button" id="ana-check">Vérifier</button>
+        <button type="button" id="ana-next" class="tab">Autre mot</button>
+      </div>
+      <p id="ana-feedback" class="feedback"></p>
+    </section>
+
+    <section id="game-vf" class="panel" hidden>
+      <h2>Vrai ou faux express</h2>
+      <p id="vf-statement"></p>
+      <div class="choices">
+        <button type="button" class="choice" id="vf-true">Vrai</button>
+        <button type="button" class="choice" id="vf-false">Faux</button>
+      </div>
+      <p id="vf-feedback" class="feedback"></p>
+      <button type="button" id="vf-next">Affirmation suivante</button>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab[data-game]");
+    const panels = {
+      intrus: document.getElementById("game-intrus"),
+      anagramme: document.getElementById("game-anagramme"),
+      vf: document.getElementById("game-vf")
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabs.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== btn.dataset.game; });
+      });
+    });
+
+    const INTRUS = [
+      { q: "Quel mot n’appartient pas à la famille du livre ?", words: ["Cahier", "Roman", "Cartable", "Nuage"], odd: "Nuage", why: "Nuage relève de la météo." },
+      { q: "Quel mot n’est pas un verbe de parole ?", words: ["Dire", "Murmurer", "Courir", "Répondre"], odd: "Courir", why: "Courir indique un déplacement." },
+      { q: "Quel mot n’est pas un connecteur logique ?", words: ["Donc", "Cependant", "Car", "Table"], odd: "Table", why: "Table est un nom concret." }
+    ];
+    let iIntrus = 0;
+    function renderIntrus() {
+      const item = INTRUS[iIntrus % INTRUS.length];
+      document.getElementById("intrus-prompt").textContent = item.q;
+      document.getElementById("intrus-feedback").textContent = "";
+      const box = document.getElementById("intrus-choices");
+      box.innerHTML = "";
+      item.words.forEach(w => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice";
+        b.textContent = w;
+        b.onclick = () => {
+          document.getElementById("intrus-feedback").textContent =
+            w === item.odd ? `Bravo ! ${item.why}` : `Pas tout à fait — essayez encore.`;
+        };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById("intrus-next").onclick = () => { iIntrus++; renderIntrus(); };
+    renderIntrus();
+
+    const ANAS = [
+      { word: "CAHIER", scrambled: "H I C A E R", hint: "Indice : on y écrit ses notes en classe." },
+      { word: "PAROLE", scrambled: "L E R A P O", hint: "Indice : ce qu’on produit à l’oral." },
+      { word: "PROJET", scrambled: "T J E R O P", hint: "Indice : démarche collective sur plusieurs séances." }
+    ];
+    let iAna = 0;
+    function renderAna() {
+      const item = ANAS[iAna % ANAS.length];
+      document.getElementById("ana-scrambled").textContent = item.scrambled;
+      document.getElementById("ana-hint").textContent = item.hint;
+      document.getElementById("ana-input").value = "";
+      document.getElementById("ana-feedback").textContent = "";
+    }
+    const norm = s => s.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    document.getElementById("ana-check").onclick = () => {
+      const item = ANAS[iAna % ANAS.length];
+      const val = norm(document.getElementById("ana-input").value);
+      document.getElementById("ana-feedback").textContent =
+        val === item.word ? `Bien trouvé : ${item.word} !` : "Ce n’est pas encore ce mot.";
+    };
+    document.getElementById("ana-next").onclick = () => { iAna++; renderAna(); };
+    renderAna();
+
+    const VFS = [
+      { text: "Un synonyme a un sens proche d’un autre mot.", answer: true, why: "Vrai (ex. : rapide / véloce)." },
+      { text: "L’intonation ne joue aucun rôle à l’oral.", answer: false, why: "Faux : elle aide à distinguer question, ordre ou émotion." },
+      { text: "Un acronyme se lit souvent comme un mot ordinaire.", answer: true, why: "Vrai (ex. : UNESCO, ONU)." }
+    ];
+    let iVf = 0;
+    function answerVf(choice) {
+      const item = VFS[iVf % VFS.length];
+      document.getElementById("vf-feedback").textContent =
+        choice === item.answer ? `Exact ! ${item.why}` : `Raté — ${item.why}`;
+    }
+    function renderVf() {
+      document.getElementById("vf-statement").textContent = VFS[iVf % VFS.length].text;
+      document.getElementById("vf-feedback").textContent = "";
+    }
+    document.getElementById("vf-true").onclick = () => answerVf(true);
+    document.getElementById("vf-false").onclick = () => answerVf(false);
+    document.getElementById("vf-next").onclick = () => { iVf++; renderVf(); };
+    renderVf();
+  </script>
+</body>
+</html>
