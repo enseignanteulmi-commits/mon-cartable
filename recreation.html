@@ -6,7 +6,7 @@
   <title>Coin récréation — Mon cartable</title>
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#f4f7f5; color:#16221c; padding:1.5rem; }
-    .box { max-width:760px; margin:0 auto; background:#fff; border:1px solid #dce5e0; border-radius:14px; padding:1.5rem; }
+    .box { max-width:780px; margin:0 auto; background:#fff; border:1px solid #dce5e0; border-radius:14px; padding:1.5rem; }
     .top-links { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
     .top-links a { color:#0f766e; font-weight:600; text-decoration:none; }
     .tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin:1rem 0; }
@@ -17,8 +17,13 @@
     .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.6rem; margin:0.8rem 0; }
     .choice { background:#fff; color:#16221c; border-color:#cbd5d0; text-align:left; }
     .feedback { margin-top:0.75rem; font-weight:600; color:#115e59; min-height:1.4em; }
-    input[type="text"] { font:inherit; padding:0.55rem 0.75rem; border-radius:10px; border:1px solid #cbd5d0; width:min(280px,100%); margin-right:0.5rem; }
+    input[type="text"], select { font:inherit; padding:0.55rem 0.75rem; border-radius:10px; border:1px solid #cbd5d0; background:#fff; color:#16221c; }
+    input[type="text"] { width:min(280px,100%); margin-right:0.5rem; }
     .muted { color:#52635a; font-size:0.95rem; }
+    .step-card { background:#fff; border:1px solid #dce5e0; border-radius:10px; padding:0.85rem 1rem; margin-top:0.75rem; }
+    .step-card h3 { margin:0 0 0.35rem; font-size:1rem; color:#115e59; }
+    .step-card ul { margin:0.35rem 0 0; padding-left:1.2rem; color:#2b3a33; }
+    .toolbar { display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-top:0.75rem; }
   </style>
 </head>
 <body>
@@ -28,15 +33,44 @@
       <a href="salle-des-profs.html">Salle des profs</a>
     </div>
     <h1>Coin récréation</h1>
-    <p class="muted">Pause ludique sans note ni pression : jeux rapides autour du vocabulaire et de la langue.</p>
+    <p class="muted">Pause ludique sans note ni pression : jeux courts, brise-glace oral et mini-ARP thématique.</p>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab active" data-game="intrus">Chasse à l’intrus</button>
+      <button type="button" class="tab active" data-game="atelier">Brise-glace &amp; ARP</button>
+      <button type="button" class="tab" data-game="intrus">Chasse à l’intrus</button>
       <button type="button" class="tab" data-game="anagramme">Mot mystère</button>
       <button type="button" class="tab" data-game="vf">Vrai ou faux</button>
     </div>
 
-    <section id="game-intrus" class="panel">
+    <section id="game-atelier" class="panel">
+      <h2>Atelier oral : Brise-glace en amont &amp; ARP en aval</h2>
+      <div class="toolbar">
+        <label for="theme-select" class="muted" style="font-weight:600;">Thème :</label>
+        <select id="theme-select">
+          <option value="ecole">Vie scolaire &amp; cartable</option>
+          <option value="voyage">Voyages &amp; découvertes</option>
+          <option value="environnement">Environnement &amp; gestes verts</option>
+        </select>
+        <button type="button" id="ice-next" class="tab">Autre carte brise-glace</button>
+        <button type="button" id="copy-fiche" class="tab">Copier la fiche</button>
+      </div>
+
+      <div class="step-card">
+        <h3>1. En amont — Brise-glace (3 à 5 min)</h3>
+        <p id="ice-prompt" style="margin:0;font-weight:600;"></p>
+        <p id="ice-rule" class="muted" style="margin:0.35rem 0 0;"></p>
+      </div>
+
+      <div class="step-card">
+        <h3>2. En aval — ARP sur le thème (10 à 15 min)</h3>
+        <p id="arp-title" style="margin:0;font-weight:600;"></p>
+        <ul id="arp-steps"></ul>
+      </div>
+
+      <p id="atelier-feedback" class="feedback"></p>
+    </section>
+
+    <section id="game-intrus" class="panel" hidden>
       <h2>Chasse à l’intrus</h2>
       <p id="intrus-prompt"></p>
       <div id="intrus-choices" class="choices"></div>
@@ -71,6 +105,7 @@
   <script>
     const tabs = document.querySelectorAll(".tab[data-game]");
     const panels = {
+      atelier: document.getElementById("game-atelier"),
       intrus: document.getElementById("game-intrus"),
       anagramme: document.getElementById("game-anagramme"),
       vf: document.getElementById("game-vf")
@@ -82,6 +117,84 @@
         Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== btn.dataset.game; });
       });
     });
+
+    const THEMES = {
+      ecole: {
+        label: "Vie scolaire & cartable",
+        icebreakers: [
+          "Si votre cartable pouvait parler, quel objet se plaindrait en premier et pourquoi ?",
+          "Un mot pour résumer votre meilleure semaine de cours, puis une phrase pour l’expliquer.",
+          "Quel conseil donneriez-vous à un élève qui commence l’année avec le trac ?"
+        ],
+        rule: "Tour de table éclair : 20 secondes max par élève, droit de passer (« joker »)."
+        arpTitle: "Mini-enquête : le cartable idéal du collège",
+        arpSteps: [
+          "En binôme, listez 5 objets indispensables et 1 objet superflu (justifiez avec un connecteur de cause).",
+          "Formulez 2 règles d’entraide pour ne plus oublier ses affaires.",
+          "Présentez votre synthèse en 3 phrases devant le groupe."
+        ]
+      },
+      voyage: {
+        label: "Voyages & découvertes",
+        icebreakers: [
+          "Quel lieu de votre région feriez-vous visiter en 1 heure à un invité ?",
+          "Un bruit de voyage que vous aimez (train, marché, mer, pluie) : quelle image vous vient ?",
+          "Si vous deviez emporter un seul livre dans vos bagages, lequel choisiriez-vous ?"
+        ],
+        rule: "Écoute active : le voisin reformule l’idée en un mot avant de répondre."
+        arpTitle: "Carnet d’escale : itinéraire commenté",
+        arpSteps: [
+          "Choisissez 3 étapes (départ, halte, arrivée) et associez à chacune un verbe de perception.",
+          "Rédigez une courte carte postale collective (4 à 5 lignes) au présent ou au futur.",
+          "Lisez-la à voix haute en variant l’intonation."
+        ]
+      },
+      environnement: {
+        label: "Environnement & gestes verts",
+        icebreakers: [
+          "Quel petit geste avez-vous déjà réussi à garder cette semaine ?",
+          "Si la cour de récréation pouvait voter une amélioration écologique, ce serait quoi ?",
+          "Quel mot associez-vous spontanément à « sobriété » ?"
+        ],
+        rule: "Pas de jugement ni de leçon : on partage des pistes concrètes et réalistes."
+        arpTitle: "Défi de classe : plan d’action express",
+        arpSteps: [
+          "Identifiez 1 problème observable dans l’établissement ou le quartier.",
+          "Proposez 2 actions réalisables en 1 semaine (qui fait quoi, avec quel matériel).",
+          "Concluez par un slogan court (moins de 8 mots)."
+        ]
+      }
+    };
+
+    let iIce = 0;
+    const themeSelect = document.getElementById("theme-select");
+    function renderAtelier() {
+      const t = THEMES[themeSelect.value];
+      document.getElementById("ice-prompt").textContent = t.icebreakers[iIce % t.icebreakers.length];
+      document.getElementById("ice-rule").textContent = t.rule;
+      document.getElementById("arp-title").textContent = t.arpTitle;
+      const ul = document.getElementById("arp-steps");
+      ul.innerHTML = t.arpSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("atelier-feedback").textContent = "";
+    }
+    themeSelect.addEventListener("change", () => { iIce = 0; renderAtelier(); });
+    document.getElementById("ice-next").addEventListener("click", () => { iIce++; renderAtelier(); });
+    document.getElementById("copy-fiche").addEventListener("click", async () => {
+      const t = THEMES[themeSelect.value];
+      const text = [
+        `Thème : ${t.label}`,
+        `Brise-glace : ${t.icebreakers[iIce % t.icebreakers.length]}`,
+        `ARP : ${t.arpTitle}`,
+        ...t.arpSteps.map((s, idx) => `${idx + 1}. ${s}`)
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("atelier-feedback").textContent = "Fiche copiée dans le presse-papiers.";
+      } catch {
+        document.getElementById("atelier-feedback").textContent = "Copie auto indisponible ici : sélectionnez le texte ci-dessus.";
+      }
+    });
+    renderAtelier();
 
     const INTRUS = [
       { q: "Quel mot n’appartient pas à la famille du livre ?", words: ["Cahier", "Roman", "Cartable", "Nuage"], odd: "Nuage", why: "Nuage relève de la météo." },
@@ -102,7 +215,7 @@
         b.textContent = w;
         b.onclick = () => {
           document.getElementById("intrus-feedback").textContent =
-            w === item.odd ? `Bravo ! ${item.why}` : `Pas tout à fait — essayez encore.`;
+            w === item.odd ? `Bravo ! ${item.why}` : "Pas tout à fait — essayez encore.";
         };
         box.appendChild(b);
       });
