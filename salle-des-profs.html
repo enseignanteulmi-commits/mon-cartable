@@ -55,81 +55,63 @@
     </div>
   </div>
 
-  <script>
-    const RESSOURCES_PROFS = [
-      {
-        id: "oral-80-fiches",
-        badge: "Tous niveaux • FLE",
-        type: "Production orale",
-        title: "80 fiches pour la production orale en classe de FLE (Fiches 1 à 25 + Guide)",
-        summary: "Fiches préparatoires, activités d'expression orale et guide pédagogique (Alain Pacthod & Pierre-Yves Roux, Éditions Didier).",
-        url: "https://drive.google.com/file/d/13Qq9KGrLa5pURpsxYyZHVNKGzvn4gizX/view?usp=drivesdk"
-      },
-      {
-        id: "cine-acoustique-9",
-        badge: "Tous niveaux • Phonétique",
-        type: "Voix & acoustique",
-        title: "Ciné acoustique — Chapitre 9 : production de la parole et voix humaine",
-        summary: "Physiologie de la phonation, larynx, cordes vocales, cavités résonantes et notions de phonétique articulatoire.",
-        url: "https://drive.google.com/file/d/1TervT-aXMoHPExxCy_bd4D-kdHn1Jguy/view?usp=drivesdk"
-      },
-      {
-        id: "projet-integral",
-        badge: "Repère 1re AM / Cycle moyen",
-        type: "Pédagogie du projet",
-        title: "Le projet pédagogique, ses avantages et ses limites (Document intégral révisé)",
-        summary: "Réflexion de terrain (M. Meguelati Farouk) : cadre institutionnel, étapes, ZPD, évaluation et limites.",
-        url: "https://drive.google.com/file/d/14pYc_T9MuLS_jKZixJH7LadSrW4uzvYy/view?usp=drivesdk"
-      },
-      {
-        id: "projet-synthese",
-        badge: "Repère 4e AM / BEM",
-        type: "Synthèse & Matrice",
-        title: "Synthèse académique structurée — Le projet pédagogique, ses avantages et ses limites",
-        summary: "Formalisation académique et matrice opérationnelle issues du même corpus.",
-        url: "https://drive.google.com/file/d/1sknM2y9YurPRiUAU-Vitqm-letTH6IEQ/view?usp=drivesdk"
-      },
-      {
-        cat: "PROFS",
-        level: "Enseignants",
-        sequence: "Projet & Recherche",
-        badge: "Salle des profs • PDF",
-        title: "Mon cartable — Dossier éditorial et projet",
-        summary: "Article de retour d'expérience, ébauche de projet de recherche et fiche projet institutionnelle.",
-        detail: "PDF • Lecture seule",
-        url: "https://drive.google.com/file/d/14kW9A1SMZfAgnIQEtcS9ko9_CDErLaZV/view?usp=drivesdk"
-      }
-    ];
-    function renderRessourcesProfs() {
-      const container = document.getElementById("vip-resources");
-      if (!container) return;
-
-      container.innerHTML = RESSOURCES_PROFS.map(r => `
-        <article class="card">
-          <small>${r.badge} • ${r.type}</small>
-          <h3>${r.title}</h3>
-          <p>${r.summary}</p>
-          <a href="${r.url}" target="_blank" rel="noopener">Consulter (lecture seule)</a>
-        </article>
-      `).join("");
+<script>
+  const RESSOURCES_PROFS = [
+    {
+      id: "projet-integral",
+      badge: "Repère 1re AM / Cycle moyen",
+      type: "Pédagogie du projet",
+      title: "Le projet pédagogique, ses avantages et ses limites (Document intégral révisé)",
+      summary: "Réflexion de terrain (M. Meguelati Farouk) : cadre institutionnel, étapes, ZPD, évaluation et limites.",
+      url: "https://drive.google.com/file/d/14pYc_T9MuLS_jKZixJH7LadSrW4uzvYy/view?usp=drivesdk"
+    },
+    {
+      id: "projet-synthese",
+      badge: "Repère 4e AM / BEM",
+      type: "Synthèse & Matrice",
+      title: "Synthèse académique structurée — Le projet pédagogique, ses avantages et ses limites",
+      summary: "Formalisation académique et matrice opérationnelle issues du même corpus.",
+      url: "https://drive.google.com/file/d/1sknM2y9YurPRiUAU-Vitqm-letTH6IEQ/view?usp=drivesdk"
+    },
+    {
+      id: "dossier-editorial-projet",
+      badge: "Dossier • CC BY-NC",
+      type: "Projet & Recherche",
+      title: "Mon cartable — Dossier éditorial et projet",
+      summary: "Article de retour d'expérience, ébauche de projet de recherche et fiche projet institutionnelle.",
+      url: "https://drive.google.com/file/d/14kW9A1SMZfAgnIQEtcS9ko9_CDErLaZV/view?usp=drivesdk"
     }
+  ];
 
-    document.getElementById("sas-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const statut = document.getElementById("statut").value;
-      const niveau = document.getElementById("niveau").value;
-      document.getElementById("welcome-msg").textContent =
-        `Bienvenue en salle des profs (${statut} • repère ${niveau}). Toutes les ressources partagées sont affichées.`;
-      renderRessourcesProfs();
-      document.getElementById("sas-form").classList.add("hidden");
-      document.getElementById("vip-content").classList.remove("hidden");
-    });
+  function escapeHtml(value = "") {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-    document.getElementById("reset-sas").addEventListener("click", () => {
-      document.getElementById("vip-content").classList.add("hidden");
-      document.getElementById("sas-form").classList.remove("hidden");
-      document.getElementById("sas-form").reset();
-    });
-  </script>
+  function renderRessourcesProfs() {
+    const container = document.getElementById("vip-resources");
+    if (!container) return;
+
+    container.innerHTML = RESSOURCES_PROFS.map((r) => `
+      <article class="card" data-id="${escapeHtml(r.id)}">
+        <small>${escapeHtml(r.badge)} • ${escapeHtml(r.type)}</small>
+        <h3>${escapeHtml(r.title)}</h3>
+        <p>${escapeHtml(r.summary)}</p>
+        <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Consulter (lecture seule)</a>
+      </article>
+    `).join("");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderRessourcesProfs);
+  } else {
+    renderRessourcesProfs();
+  }
+</script>
+
 </body>
 </html>
