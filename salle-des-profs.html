@@ -10,8 +10,13 @@
     .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.75rem; margin:1rem 0; }
     select, button { font:inherit; padding:0.65rem 0.85rem; border-radius:10px; border:1px solid #dce5e0; }
     button { background:#0f766e; color:#fff; border-color:#0f766e; font-weight:600; cursor:pointer; }
+    button.secondary { background:#e6f4f1; color:#115e59; border-color:#cce5df; margin-top:1rem; }
     .hidden { display:none; }
     .card { border:1px solid #dce5e0; border-radius:12px; padding:1rem; margin-top:0.75rem; background:#f9fbfa; }
+    .card small { color:#0f766e; font-weight:600; }
+    .card h3 { margin:0.25rem 0; font-size:1.05rem; }
+    .card p { margin:0 0 0.6rem; color:#52635a; line-height:1.45; }
+    .card a { display:inline-block; background:#0f766e; color:#fff; text-decoration:none; padding:0.45rem 0.85rem; border-radius:8px; font-weight:600; font-size:0.9rem; }
     a.top-link { display:inline-block; margin-bottom:1rem; color:#0f766e; font-weight:600; text-decoration:none; }
   </style>
 </head>
@@ -19,7 +24,7 @@
   <div class="box">
     <a class="top-link" href="index.html">← Retour à la classe</a>
     <h1>Salle des profs</h1>
-    <p>Espace d’échange pour collègues, stagiaires et nouvelles recrues (projet pédagogique, APC, progressions). Accès déclaratif à titre d’orientation.</p>
+    <p>Espace d’échange pour collègues, stagiaires et nouvelles recrues (projet pédagogique, APC, production orale, phonétique). Accès déclaratif à titre d’orientation.</p>
 
     <form id="sas-form">
       <div class="row">
@@ -45,25 +50,76 @@
 
     <div id="vip-content" class="hidden">
       <p id="welcome-msg" style="font-weight:600;color:#115e59;"></p>
-      <div class="card">
-        <strong>Projet pédagogique, APC &amp; plans annuels</strong>
-        <p style="margin:0.35rem 0 0;color:#52635a;">Cadre méthodologique, matrices opérationnelles et repères pour la prise en main de classe.</p>
-      </div>
-      <div class="card">
-        <strong>Dossier Drive — Progressions &amp; Guides</strong>
-        <p style="margin:0.35rem 0 0;color:#52635a;">Ajoutez ici le lien de votre dossier Drive réservé aux collègues (en lecture seule, hors corrigés privés).</p>
-      </div>
+      <div id="vip-resources"></div>
+      <button type="button" id="reset-sas" class="secondary">Changer de profil / Réinitialiser le sas</button>
     </div>
   </div>
 
   <script>
+    const RESSOURCES_PROFS = [
+      {
+        id: "oral-80-fiches",
+        badge: "Tous niveaux • FLE",
+        type: "Production orale",
+        title: "80 fiches pour la production orale en classe de FLE (Fiches 1 à 25 + Guide)",
+        summary: "Fiches préparatoires, activités d'expression orale et guide pédagogique (Alain Pacthod & Pierre-Yves Roux, Éditions Didier).",
+        url: "https://drive.google.com/file/d/13Qq9KGrLa5pURpsxYyZHVNKGzvn4gizX/view?usp=drivesdk"
+      },
+      {
+        id: "cine-acoustique-9",
+        badge: "Tous niveaux • Phonétique",
+        type: "Voix & acoustique",
+        title: "Ciné acoustique — Chapitre 9 : production de la parole et voix humaine",
+        summary: "Physiologie de la phonation, larynx, cordes vocales, cavités résonantes et notions de phonétique articulatoire.",
+        url: "https://drive.google.com/file/d/1TervT-aXMoHPExxCy_bd4D-kdHn1Jguy/view?usp=drivesdk"
+      },
+      {
+        id: "projet-integral",
+        badge: "Repère 1re AM / Cycle moyen",
+        type: "Pédagogie du projet",
+        title: "Le projet pédagogique, ses avantages et ses limites (Document intégral révisé)",
+        summary: "Réflexion de terrain (M. Meguelati Farouk) : cadre institutionnel, étapes, ZPD, évaluation et limites.",
+        url: "https://drive.google.com/file/d/14pYc_T9MuLS_jKZixJH7LadSrW4uzvYy/view?usp=drivesdk"
+      },
+      {
+        id: "projet-synthese",
+        badge: "Repère 4e AM / BEM",
+        type: "Synthèse & Matrice",
+        title: "Synthèse académique structurée — Le projet pédagogique, ses avantages et ses limites",
+        summary: "Formalisation académique et matrice opérationnelle issues du même corpus.",
+        url: "https://drive.google.com/file/d/1sknM2y9YurPRiUAU-Vitqm-letTH6IEQ/view?usp=drivesdk"
+      }
+    ];
+
+    function renderRessourcesProfs() {
+      const container = document.getElementById("vip-resources");
+      if (!container) return;
+
+      container.innerHTML = RESSOURCES_PROFS.map(r => `
+        <article class="card">
+          <small>${r.badge} • ${r.type}</small>
+          <h3>${r.title}</h3>
+          <p>${r.summary}</p>
+          <a href="${r.url}" target="_blank" rel="noopener">Consulter (lecture seule)</a>
+        </article>
+      `).join("");
+    }
+
     document.getElementById("sas-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const statut = document.getElementById("statut").value;
       const niveau = document.getElementById("niveau").value;
       document.getElementById("welcome-msg").textContent =
-        `Bienvenue en salle des profs (${statut} • ${niveau}).`;
+        `Bienvenue en salle des profs (${statut} • repère ${niveau}). Toutes les ressources partagées sont affichées.`;
+      renderRessourcesProfs();
+      document.getElementById("sas-form").classList.add("hidden");
       document.getElementById("vip-content").classList.remove("hidden");
+    });
+
+    document.getElementById("reset-sas").addEventListener("click", () => {
+      document.getElementById("vip-content").classList.add("hidden");
+      document.getElementById("sas-form").classList.remove("hidden");
+      document.getElementById("sas-form").reset();
     });
   </script>
 </body>
