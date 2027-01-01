@@ -57,13 +57,21 @@
 
   <script>
     const RESSOURCES_PROFS = [
-     {
-      id: "dossier-editorial-projet",
+      {
+        id: "dossier-editorial-projet",
         badge: "Dossier • CC BY-NC",
         type: "Dossier éditorial & recherche",
         title: "Mon cartable — Dossier éditorial et projet",
         summary: "Article de retour d'expérience, ébauche de projet de recherche et fiche projet institutionnelle.",
         url: "https://drive.google.com/file/d/14kW9A1SMZfAgnIQEtcS9ko9_CDErLaZV/view?usp=drivesdk"
+      },
+      {
+        id: "vocation-enseigner",
+        badge: "Réflexion & Métier",
+        type: "Lecture & Inspiration",
+        title: "La vocation d'enseigner, Monsieur",
+        summary: "Ressource de réflexion sur la vocation enseignante, le sens du métier et l'engagement pédagogique au quotidien (consultation en lecture seule).",
+         url: "https://drive.google.com/file/d/1y8b3qdTVERG3YnEjBp-gUpn9MoXf1ecp/view?usp=drivesdk"
       },
       {
         id: "oral-80-fiches",
@@ -96,9 +104,16 @@
         title: "Synthèse académique structurée — Le projet pédagogique, ses avantages et ses limites",
         summary: "Formalisation académique et matrice opérationnelle issues du même corpus.",
         url: "https://drive.google.com/file/d/1sknM2y9YurPRiUAU-Vitqm-letTH6IEQ/view?usp=drivesdk"
-      }
-    ];
-
+      },
+      {
+        id: "admin-legis-profs",
+        badge: "Admin & Législation",
+        type: "Repères officiels",
+        title: "Documents administratifs, réglementaires & législatifs (FLE)",
+        summary: "Dossier de veille pour enseignants : textes officiels du Ministère de l’Éducation nationale, notes de cadrage, plans annuels, référentiels d’évaluation, modèles de procès-verbaux/rapports et repères déontologiques (lecture seule).",
+        url: "https://drive.google.com/drive/folders/1HxJSvsxgjHfz-tp56sRIfMbfqC2YbP3I"
+       }
+       ];
     function renderRessourcesProfs() {
       const container = document.getElementById("vip-resources");
       if (!container) return;
@@ -112,7 +127,6 @@
         </article>
       `).join("");
     }
-
     document.getElementById("sas-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const statut = document.getElementById("statut").value;
