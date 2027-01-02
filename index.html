@@ -37,7 +37,7 @@
     .header-actions {
       display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
     }
-    .nav-pill {
+    .nav-pill, button.nav-pill {
       color: #fff;
       text-decoration: none;
       font-weight: 600;
@@ -46,6 +46,10 @@
       padding: 0.35rem 0.8rem;
       border-radius: 999px;
       font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .nav-pill:hover, button.nav-pill:hover {
+      background: rgba(255,255,255,0.28);
     }
     h1 { margin: 0; font-size: 1.75rem; }
     .subtitle { margin: 0.35rem 0 0; opacity: 0.92; font-size: 0.98rem; }
@@ -177,11 +181,11 @@
           </p>
         </div>
         <div class="header-actions">
+          <button type="button" class="nav-pill" onclick="openVideoModal()">▶ Mot d’ouverture</button>
           <a class="nav-pill" href="recreation.html">Coin récréation</a>
           <a class="nav-pill" href="salle-des-profs.html">Salle des profs</a>
           <span class="badge" id="license-badge">CC BY-NC • Usage pédagogique</span>
-              </div>
-        
+        </div>
       </div>
     </div>
   </header>
@@ -198,7 +202,6 @@
       <button type="button" class="chip" data-cat="1AM">1re AM</button>
       <button type="button" class="chip" data-cat="4AM">4e AM / BEM</button>
       <button type="button" class="chip" data-cat="TD">Séances TD</button>
-      
     </div>
 
     <section class="grid" id="cards-grid"></section>
@@ -248,7 +251,7 @@
         summary: "5 séances de TD notées sur 20 pts (hygiène de vie, énergies propres, éco-citoyenneté).",
         detail: "5 × 20 points",
         url: "https://drive.google.com/file/d/1FtVv9O_UxHkB-AVpx_NFd5ZDPisodx5U/view?usp=drivesdk"
-      },         
+      },
       {
         cat: "1AM",
         level: "1re AM",
@@ -258,7 +261,7 @@
         summary: "Capsules vidéo présentées en collaboration avec le Ministère de l’Éducation nationale (COVID-19) pour les 3 séquences du Projet 3.",
         detail: "YouTube • 3 séquences",
         url: "https://youtube.com/playlist?list=PLUr2n1nGszwT0AMBpHRv7iGNB_AaxlQRz&si=CZrehcJlWUKwkxZF"
-      }, 
+      },
       {
         cat: "4AM",
         level: "4e AM / BEM",
@@ -309,8 +312,6 @@
         detail: "Préparation examen",
         url: ""
       }
-      
-        
     ];
 
     const grid = document.getElementById("cards-grid");
@@ -422,6 +423,45 @@
     document.getElementById("fiche-modal").addEventListener("click", (e) => {
       if (e.target.id === "fiche-modal") closeModal();
     });
+
+    const VIDEO_ACCUEIL = {
+      id: "accueil-mot-enseignants",
+      youtubeId: "WnHg_1qxH_I",
+      embedUrl: "https://www.youtube-nocookie.com/embed/WnHg_1qxH_I",
+      watchUrl: "https://youtu.be/WnHg_1qxH_I?si=P6IrtSuIAW7OF39_",
+      title: "Mot d’ouverture — Métier d’enseignant",
+      meta: "Capsule vidéo YouTube • Conception : M. Meguelati Farouk • CC BY-NC"
+    };
+
+    function openVideoModal() {
+      const modal = document.getElementById("video-modal");
+      const frame = document.getElementById("video-frame");
+      if (!modal) return;
+      if (frame) frame.src = VIDEO_ACCUEIL.embedUrl;
+      modal.style.display = "flex";
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById("video-modal");
+      const frame = document.getElementById("video-frame");
+      if (frame) frame.src = "";
+      if (modal) modal.style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("video-modal");
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeVideoModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          closeVideoModal();
+        }
+      });
+    });
   </script>
 
   <div id="fiche-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;padding:16px;align-items:center;justify-content:center;">
@@ -432,6 +472,28 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
         <a id="modal-link" href="#" target="_blank" rel="noopener" style="display:none;background:#0f766e;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;">Ouvrir la fiche</a>
         <button type="button" onclick="closeModal()" style="background:#e6f4f1;color:#115e59;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="video-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;padding:16px;align-items:center;justify-content:center;">
+    <div style="background:#fff;color:#16221c;max-width:720px;width:100%;border-radius:14px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+        <div>
+          <strong>Mot d’ouverture — Métier d’enseignant</strong>
+          <div style="font-size:.85rem;color:#52635a;">Capsule vidéo YouTube • Conception : M. Meguelati Farouk • CC BY-NC</div>
+        </div>
+        <button type="button" onclick="closeVideoModal()" style="background:#e6f4f1;color:#115e59;border:0;padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer;">Fermer</button>
+      </div>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
+        <iframe
+          id="video-frame"
+          src=""
+          title="Mot d’ouverture — Mon cartable"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
       </div>
     </div>
   </div>
